@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-systematic-review-screening"
+version = "0.1.0"
+description = "Title/abstract screening for systematic reviews with an ensemble of local LLMs and Delphi-style deliberation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Andrea Perri" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "rapidfuzz>=3.0",
+    "requests>=2.28",
+    "tqdm>=4.60",
+    "tomli>=2.0; python_version < '3.11'",
+]
+keywords = ["systematic review", "screening", "LLM", "Ollama", "PRISMA", "evidence synthesis"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff", "black"]
+
+[project.scripts]
+llmscreen = "llmscreen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # line length is left to black

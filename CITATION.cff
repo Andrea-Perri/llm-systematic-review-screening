@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "llm-systematic-review-screening: title/abstract screening with an ensemble of local LLMs and Delphi-style deliberation"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Perri
+    given-names: Andrea
+    affiliation: "Institute of Translational Pharmacology, National Research Council of Italy (CNR-IFT), Palermo"
+keywords:
+  - systematic review
+  - title and abstract screening
+  - large language models
+  - PRISMA
+references:
+  - type: article
+    title: "Large language model-based multiagent collaboration for abstract screening toward automated systematic reviews"
+    authors:
+      - family-names: Akinseloyin
+        given-names: Opeoluwa
+      - family-names: Jiang
+        given-names: Xiaorui
+      - family-names: Palade
+        given-names: Vasile
+    journal: "Biology Methods and Protocols"
+    year: 2026
+    volume: 11
+    doi: "10.1093/biomethods/bpag006"

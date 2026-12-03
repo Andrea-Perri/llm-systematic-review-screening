@@ -1,0 +1,28 @@
+PMID- 30000001
+TI  - A school garden programme and pupils' environmental knowledge: a cluster trial
+      in Italy.
+FAU - Rossi, Mario
+FAU - Bianchi, Laura
+DP  - 2021 Mar
+JT  - Environmental education research
+IS  - 1350-4622 (Print)
+AID - 10.1000/eer.2021.001 [doi]
+AB  - We randomised 24 primary schools in Sicily to a school garden programme or usual
+      teaching and measured environmental knowledge and attitudes of 1,200 pupils aged 8-10.
+MH  - *Environmental Education
+
+PMID- 30000002
+TI  - Climate change education in secondary schools: effects on students eco-anxiety.
+FAU - Svensson, Anna
+DP  - 2023
+JT  - Journal of environmental psychology
+AB  - A quasi-experimental study in 12 Swedish secondary schools evaluated a climate
+      curriculum and measured eco-anxiety and hope among 850 adolescents aged 13-16.
+
+PMID- 30000003
+TI  - Sustainability attitudes of university students: a systematic review.
+FAU - Garcia, Juan
+DP  - 2022
+JT  - Sustainability
+AB  - We systematically reviewed 40 studies on sustainability attitudes among university
+      students in Spain and Portugal.

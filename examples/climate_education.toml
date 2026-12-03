@@ -1,0 +1,151 @@
+# Protocol used for the systematic review of environmental and climate education in European
+# schools (PNC CLIMA project). Copy this file and change topic, criteria and examples.
+
+[review]
+topic = """Educational interventions or programmes about environment, climate change or
+sustainability targeting school-age children and adolescents (6-18 years) in European
+countries, measuring outcomes such as knowledge, attitudes, behaviours, awareness,
+well-being, eco-anxiety or competencies."""
+system = """You are a systematic review researcher specialising in environmental education and
+public health. You follow PRISMA guidelines rigorously. You are screening titles and abstracts
+for a systematic review. You base decisions on evidence present in the text, not on assumptions."""
+devils_advocate = true
+
+[ollama]
+url = "http://localhost:11434"
+
+# Three models from different families: their errors are less correlated than three sizes of
+# the same model.
+[[models]]
+name = "qwen3:14b"
+label = "Qwen3-14B"
+workers = 4
+
+[[models]]
+name = "mistral-nemo:12b"
+label = "Mistral-Nemo-12B"
+workers = 4
+
+[[models]]
+name = "gemma3:12b"
+label = "Gemma3-12B"
+workers = 4
+
+[[criteria]]
+key = "P"
+question = "Does the study include children or adolescents aged 6-18 in primary or secondary school?"
+guidance = [
+  '"university students", "undergraduate", "medical students" -> NO (direct evidence)',
+  '"preschool", "kindergarten", "aged 3-5" -> NO (direct evidence)',
+  '"students" or "young people" without age -> UNCLEAR',
+  '"children", "adolescents", "pupils", "aged 12-15" -> YES',
+]
+
+[[criteria]]
+key = "I"
+question = "Is the study about environmental, climate or sustainability education?"
+guidance = [
+  '"pollution monitoring", "toxicology", "epidemiology" -> NO (not education)',
+  '"transport planning", "building energy", "urban policy" -> NO (not education)',
+  '"environmental education", "climate literacy", "ESD", "eco-school" -> YES',
+  '"environmental attitudes" without a clear educational context -> UNCLEAR',
+]
+
+[[criteria]]
+key = "C"
+question = "Does the study involve at least one European country?"
+guidance = [
+  'only non-European places ("Beijing", "Brazil", "Nigeria") -> NO',
+  "no geographic information -> UNCLEAR",
+  "any European country -> YES",
+]
+
+[[criteria]]
+key = "O"
+question = "Does the study measure a relevant outcome?"
+guidance = [
+  '"knowledge", "attitudes", "behaviour", "well-being", "eco-anxiety", "competencies" -> YES',
+  'only clinical outcomes ("mortality", "biomarkers") -> NO',
+  "outcomes not described -> UNCLEAR",
+]
+
+[[criteria]]
+key = "S"
+question = "Is this original empirical research?"
+guidance = [
+  '"systematic review", "meta-analysis", "scoping review", "protocol", "editorial" -> NO',
+  "survey, experiment, qualitative or mixed-methods study -> YES",
+  "study type unclear -> UNCLEAR",
+]
+
+[[examples]]
+title = "Climate anxiety in children and young people: a global survey"
+abstract = "We surveyed 10000 young people aged 16-25 in ten countries including Finland, France, Portugal, the UK..."
+answer = { P = "YES", I = "YES", C = "YES", O = "YES", S = "YES", decision = "KEEP" }
+
+[[examples]]
+title = "Air pollution and respiratory health in preschool children in Beijing"
+abstract = "We measured PM2.5 in 50 kindergartens in Beijing and assessed respiratory symptoms in 3-5 year old children..."
+answer = { P = "NO", I = "NO", C = "NO", O = "NO", S = "YES", decision = "REMOVE" }
+
+[[examples]]
+title = "Students' sustainability awareness in Mediterranean schools"
+abstract = "This study explored sustainability awareness among students in Mediterranean region schools..."
+answer = { P = "UNCLEAR", I = "YES", C = "UNCLEAR", O = "YES", S = "YES", decision = "KEEP" }
+
+[[examples]]
+title = "Pre-service teachers' environmental attitudes in Turkey"
+abstract = "This study examined 200 undergraduate education students' attitudes toward sustainability education in Ankara..."
+answer = { P = "NO", I = "UNCLEAR", C = "NO", O = "YES", S = "YES", decision = "REMOVE" }
+
+[deliberation]
+rules = ["If 2 or more of P, I, C are UNCLEAR, reporting is insufficient: REMOVE."]
+
+[final]
+rules = ["If the disagreement is about UNCLEAR vs YES, the record is borderline: REMOVE."]
+unresolved = "REMOVE"
+
+[precision]
+topic = """Environmental, climate change or sustainability EDUCATION for school-age children
+(6-18) in European countries or Turkey, measuring knowledge, attitudes, behaviours,
+well-being, eco-anxiety, competencies or other educational/psychological outcomes."""
+rules = ["1 UNCLEAR is acceptable; 2 or more UNCLEAR = REMOVE."]
+
+[[precision.criteria]]
+key = "1"
+question = "POPULATION: does the study involve or target school-age children or adolescents (about 6-18)?"
+guidance = [
+  "YES: children take part, are surveyed or observed, or are the target of the intervention",
+  "YES: teachers report on student outcomes, or curricula are designed for school children",
+  "NO: only university students, adult professionals or policymakers",
+]
+
+[[precision.criteria]]
+key = "2"
+question = "TOPIC: is the study specifically about environmental, climate or sustainability EDUCATION or LEARNING?"
+guidance = [
+  "YES: school programmes, interventions, curricula, teaching approaches",
+  "NO: descriptive surveys on health, pollution, transport or food without an educational component",
+  "NO: outdoor activities or nature contact without explicit learning goals",
+]
+
+[[precision.criteria]]
+key = "3"
+question = "SETTING: is at least one study site in Europe or Turkey?"
+
+[[precision.criteria]]
+key = "4"
+question = "OUTCOMES: is at least one educational or psychological outcome measured?"
+
+[[precision.criteria]]
+key = "5"
+question = "STUDY TYPE: is this original empirical research (not a review, editorial, protocol or policy brief)?"
+
+# Optional: offline proximity filter for databases without proximity operators.
+# [prefilter]
+# sources = ["pubmed*", "openalex*"]
+# blocks = { EDU = ["education", "teaching", "curriculum", "school"], CLIM = ['"climate change"', "sustainability", "environmental"] }
+# required = ["EDU", "CLIM"]
+# near = ["EDU", "CLIM"]
+# window = 30
+# exclude_title = '\b(review|meta-analys|editorial)'
